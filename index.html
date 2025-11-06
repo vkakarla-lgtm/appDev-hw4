@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Card Matching Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🧠 Memory Match Challenge</h1>
+            <p class="tagline">Test your memory and find all the pairs!</p>
+        </header>
+
+        <!-- Difficulty Selection -->
+        <div class="difficulty-section">
+            <label for="difficulty">Difficulty:</label>
+            <select id="difficulty">
+                <option value="easy">Easy (4x4)</option>
+                <option value="medium" selected>Medium (4x4)</option>
+                <option value="hard">Hard (4x6)</option>
+            </select>
+        </div>
+
+        <!-- Game Stats -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-info">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value" id="timer">0:00</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-info">
+                    <span class="stat-label">Moves</span>
+                    <span class="stat-value" id="moves">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✨</div>
+                <div class="stat-info">
+                    <span class="stat-label">Matches</span>
+                    <span class="stat-value" id="matches">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-info">
+                    <span class="stat-label">Best Time</span>
+                    <span class="stat-value" id="best-time">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div id="game-board" class="game-board"></div>
+
+        <!-- Game Controls -->
+        <div class="controls">
+            <button id="restart-btn" class="btn btn-primary">
+                <span class="btn-icon">🔄</span>
+                New Game
+            </button>
+            <button id="pause-btn" class="btn btn-secondary">
+                <span class="btn-icon">⏸️</span>
+                Pause
+            </button>
+            <button id="hint-btn" class="btn btn-secondary">
+                <span class="btn-icon">💡</span>
+                Hint (<span id="hint-count">3</span>)
+            </button>
+        </div>
+
+        <!-- Win Modal -->
+        <div id="win-modal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 Congratulations! 🎉</h2>
+                <p class="win-message">You've matched all the pairs!</p>
+                <div class="win-stats">
+                    <div class="win-stat">
+                        <span class="win-stat-label">Time:</span>
+                        <span class="win-stat-value" id="final-time"></span>
+                    </div>
+                    <div class="win-stat">
+                        <span class="win-stat-label">Moves:</span>
+                        <span class="win-stat-value" id="final-moves"></span>
+                    </div>
+                    <div class="win-stat">
+                        <span class="win-stat-label">Rating:</span>
+                        <span class="win-stat-value" id="rating"></span>
+                    </div>
+                </div>
+                <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <details class="instructions">
+            <summary>📖 How to Play</summary>
+            <ol>
+                <li>Click on cards to flip them and reveal the symbols</li>
+                <li>Find matching pairs of symbols</li>
+                <li>Match all pairs in the shortest time with fewest moves</li>
+                <li>Use hints wisely - you only get 3 per game!</li>
+                <li>Try different difficulty levels for more challenge</li>
+            </ol>
+        </details>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <p>Made with ❤️ for AppDev Club UMD</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
